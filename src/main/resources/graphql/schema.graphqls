@@ -1,0 +1,56 @@
+# Définition des types d'objets
+type Book {
+    id: ID!
+    title: String!
+    pageCount: Int
+    author: Author
+}
+
+type Author {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    books: [Book]
+}
+
+# Définition des Queries (lecture)
+type Query {
+    # Récupérer tous les livres
+    books: [Book]
+
+    # Pagination pour les livres
+    booksPage(page: Int, size: Int): [Book]
+
+    # Récupérer un livre par ID
+    book(id: ID!): Book
+
+    # Rechercher des livres par mot clé
+    searchBooks(keyword: String!): [Book]
+
+    # Récupérer tous les auteurs
+    authors: [Author]
+
+    # Récupérer un auteur par ID
+    author(id: ID!): Author
+
+    # Récupérer les derniers livres
+    lastBooks(count: Int!): [Book]
+
+    # Compter les livres d'un auteur
+    countBooksByAuthor(authorId: ID!): Int
+}
+
+# Définition des Mutations (création, modification, suppression)
+type Mutation {
+    # Créer un auteur
+    createAuthor(firstName: String!, lastName: String!): Author
+
+    # Créer un livre
+    createBook(title: String!, pageCount: Int, authorId: ID!): Book
+
+    # Supprimer un livre
+    deleteBook(id: ID!): Boolean
+
+    # Modifier un livre
+    updateBook(id: ID!, title: String, pageCount: Int): Book
+}
